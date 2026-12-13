@@ -2,6 +2,34 @@
 
 <!-- https://keepachangelog.com/en/1.0.0/ -->
 
+## [2026.12.13] 2026-12-13
+### Added
+- Add Snapchat to the share row. It is an ordinary link like the other seven:
+  `https://www.snapchat.com/share?link=` is Snap's own documented Share Sheet
+  API, a plain anchor with no SDK, no app id and no domain to register. `link`
+  is its only parameter, so unlike the rest it carries no sentence — the card
+  comes from the `og:` tags, as it does for Facebook and LinkedIn
+
+- Add Instagram and TikTok through the device's share sheet, because neither
+  can be reached any other way. Neither publishes a web share endpoint: Meta's
+  documented Instagram intents carry media rather than a page, and TikTok's
+  Share Kit is a native SDK wanting an app id and a verified domain. So those
+  two call `navigator.share`, which opens the sheet the phone already has, with
+  Instagram and TikTok in it if they are installed. Their titles say the sheet
+  is what opens, since a logo that silently did something else would be a small
+  lie, and they are not drawn at all where `navigator.share` does not exist —
+  most desktop browsers. A share is counted only once the sheet reports one:
+  dismissing it rejects, and a dismissal is not a share
+
+### Changed
+- Lay the share row out as two rows of six below 560px. Twelve icons cannot
+  share one line at any size worth tapping, and left to wrap they broke 9 + 3,
+  which reads as an accident rather than a layout — with the common 428px phone
+  squarely in the band where that happened. Six at full size need 236px, which
+  clears even a 280px phone, so nothing shrinks any more: the two
+  shrink-to-fit steps added in 2026.10.24 existed only to force nine onto one
+  line, which twelve cannot do, and they are gone
+
 ## [2026.11.01] 2026-11-01
 ### Added
 - Add a 💬 Feedback button in the footer, opening a sheet for telling the

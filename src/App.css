@@ -464,7 +464,7 @@
 	margin: 14px 0 0;
 }
 
-/* still allowed to wrap — nine icons have to fit a phone too */
+/* wraps where it must — the narrow case is a grid, below */
 .share-links {
 	display: flex;
 	flex-wrap: wrap;
@@ -509,36 +509,23 @@
 }
 
 /*
- * On a phone the nine icons are a few px too wide for one line and wrap 8 + 1,
- * leaving copy-link stranded on a row of its own. Padding and gap go first, so
- * at this step the icons themselves are still full size.
+ * On a phone twelve icons cannot share one line at any size worth tapping, and
+ * left to wrap they break 9 + 3, which reads as an accident rather than a
+ * layout. Six to a row instead, so the full set is two even rows. Six at full
+ * size need 236px, which clears even a 280px phone — nothing has to shrink,
+ * which is why the old shrink-to-fit steps are gone.
+ *
+ * The breakpoint is where twelve genuinely fit one line: they need 498px of
+ * content, so a 538px viewport. Below that the flex row splits 9 + 3, and the
+ * common 428px phone sat squarely in that band, so the grid covers up to 560.
  * Must stay after the rules it overrides — a media query adds no specificity.
  */
-@media (max-width: 420px) {
+@media (max-width: 560px) {
 	.share-links {
-		gap: 3px;
-	}
-
-	.share-link {
-		padding: 5px;
-	}
-}
-
-/* narrower still, and padding alone is not enough: the icons give back the
-   3px they gained, which is the most that fits nine across at 320px */
-@media (max-width: 350px) {
-	.share-link {
-		padding: 4px;
-	}
-
-	.share-logo {
-		width: 19px;
-		height: 19px;
-	}
-
-	.share-stroke-icon {
-		width: 18px;
-		height: 18px;
+		display: grid;
+		grid-template-columns: repeat(6, auto);
+		justify-content: center;
+		gap: 4px;
 	}
 }
 
