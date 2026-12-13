@@ -105,3 +105,10 @@ changes and commit the result.
 through AppKit, which needs macOS. That is the trade for adding no npm
 dependency to a project that deliberately has almost none — swap that step for
 resvg or sharp if it ever has to run in CI.
+
+It is deterministic on one machine but not across macOS versions: AppKit's
+antialiasing shifts under it, so after an OS upgrade a re-run yields a file a
+few dozen bytes different with nothing visibly changed (seen going from
+Darwin 25 to 27: 0.05% of bytes, max channel delta 32). If the count is the
+same, that diff is noise — throw it away rather than committing it, since
+republishing the card makes every site that cached it fetch again for nothing.
