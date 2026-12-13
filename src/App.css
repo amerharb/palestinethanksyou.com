@@ -453,8 +453,9 @@
 }
 
 /*
- * Share row: nine icons, sitting under the map and centred on the page
- * rather than on a column, which is what lets them be this size.
+ * Share row: ten icons, twelve where the browser has a share sheet. It sits
+ * under the map and is centred on the page rather than on a column, which is
+ * what lets them be this size.
  */
 .share-links-wrap {
 	display: flex;
